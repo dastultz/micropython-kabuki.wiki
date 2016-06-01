@@ -48,3 +48,5 @@ acc_y = acc_in.y()
 ```
 
 This results in the accelerometer being read 100 times a second. The most recent value of the accelerometer is cached by `ThrottledIn` when reads are under the specified time period.
+
+That's all I've needed so far. Certainly I need a digital pin input (with a debounce operator to go with it) and an analog input.
