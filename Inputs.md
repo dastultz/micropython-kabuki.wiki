@@ -35,3 +35,16 @@ kabuki.wire_output(servo, ServoOut(2))
 ```
 
 Instantiate `PpmIn` with the name of the pin the signal is coming in on. Then create a node for the channel you want to monitor (zero-based, so channel 1 is "0"). The value for a channel is in the range of 1000 to 2000 which is the milliseconds of the duty cycle for the selected channel. Here we map the channel input value to a range in degrees for a servo output.
+
+###`ThrottledIn`
+
+This is effectively an input wrapper. The idea behind throttling is to save some CPU cycles. You might have an input source that is expensive to read and it's not useful to try to read it at a high sample rate. The accelerometer on the Pyboard is a good example of this. The best the accelerometer can do is about 120Hz. Here we create a `ThrottledIn` to wrap the accelerometer and read the input no more frequently than 10 milliseconds:
+
+```
+acc_in = AccelIn()
+kabuki.poll_input(ThrottledIn(acc_in, 10))
+acc_y = acc_in.y()
+...
+```
+
+This results in the accelerometer being read 100 times a second. The most recent value of the accelerometer is cached by `ThrottledIn` when reads are under the specified time period.
