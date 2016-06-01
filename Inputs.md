@@ -20,5 +20,18 @@ kabuki.poll_input(acc_in)
 acc_y = acc_in.y()
 ```
 
-`acc_y` is now a node which you can chain further operations on or connect to an output. See the README for an example.
+`acc_y` is now a node which you can chain further operations on or connect to an output. See the [README](https://github.com/dastultz/micropython-kabuki) for an example.
 
+###`PpmIn`
+
+The "robots" I'm working on are not purely autonomous, I like to do the driving, so a Radio Control system is usually at hand. Kabuki uses a PPM frame decoder which I wrote but apparently haven't gotten around to uploading to GitHub. Here's a simple example:
+
+```
+ppm = PpmIn("X1")
+channel = ppm.channel(2)
+servo = channel.map(1000, 2000, -30, 30)
+
+kabuki.wire_output(servo, ServoOut(2))
+```
+
+Instantiate `PpmIn` with the name of the pin the signal is coming in on. Then create a node for the channel you want to monitor (zero-based, so channel 1 is "0"). The value for a channel is in the range of 1000 to 2000 which is the milliseconds of the duty cycle for the selected channel. Here we map the channel input value to a range in degrees for a servo output.
