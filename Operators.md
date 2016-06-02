@@ -35,8 +35,8 @@ n3.value # 15
 but you'll likely do something like this instead:
 
 ```python
-n1 = ... from some input
-n2 = ... from some other operation
+n1 = # ... from some input
+n2 = # ... from some other operation
 n3 = n1.mul(n1)
 ```
 
