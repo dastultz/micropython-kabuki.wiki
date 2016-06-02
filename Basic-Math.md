@@ -1,5 +1,5 @@
 
-Once you have your nodes you can create more nodes by operating on them. Each operation returns a node that represents the result of the entire chain that precedes it. Here are the basic math operators.
+Once you have your nodes you can create more nodes by operating on them. Each operation returns a node that represents the result of the entire chain that precedes it. Here are the basic math operators. Many of these examples use a literal value as the second operand but you can use any other node as well, thus "mixing" signals.
 
 ###`add`
 
