@@ -9,9 +9,9 @@ Kabuki is a framework for coordinating inputs and outputs on a microcontroller r
 * [[Operators|operators]]
  * [[Basic Math|basic-math]]
  * [[Filter and Retain|filter-and-retain]]
- * [[Map and Constrain|map-constrain]]
+ * [[Map and Constrain|map-and-constrain]]
  * [[Throttle|throttle]]
- * [[Animation with the Cycler|cycler]]
+ * [[Animation with the Cycler|the-cycler]]
  * [[Miscellaneous|misc]]
 
 
