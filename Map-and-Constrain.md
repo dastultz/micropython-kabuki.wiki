@@ -3,3 +3,13 @@ Values from a node can be "mapped" to another range. In the [README](https://git
 `n1.map(in_start, in_end, out_start, out_end)`
 
 The value of `n1` is made to conform to the range described by the arguments to the method. `in_start` to `in_end` is the input range. `out_start` to `out_end` is the output range. Note that the names "low" and "high" are not used since they values could be in either order.
+
+`map()` by default will constrain the values to the output range. You can supply `constrain=False` to the method to skip the constrain. The value of `n1` does not have to be between `in_start` and `in_end`, sometimes it's useful to get values outside the range `out_start` to `out_end`, but usually you want to constrain.
+
+###Constrain
+
+`n1.constrain(n2, n3)`
+
+Values of `n1` outside the range of values `n2` to `n3` are changed to the nearest value. Note that it does not matter if the `n2` is greater or less than `n3`. This is similar to `retain_between` but instead of changing values outside the range to zero, the values are changed to the closest in the range.
+
+
