@@ -20,4 +20,6 @@ kabuki.wire_output(led_blinker, LedOut(1))
 
 `keys` are the key frame values. We are essentially plotting X/Y values on a graph. As the cycle "plays" the current position changes with each frame and `led_blinker`, the "channel" produces a value that is an interpolation of the keys on either side of the current position. 
 
-As you can probably guess with a delta of 0.01 and a length of 6, we're going to get a lot of values between 0 and 1. So with keys a positions 0 and 3 of zero (and the rest of the length up to 6 having zero value) we end up with nearly every position from 0 to 3 having a non-zero value and every position from 3 to 6 having a zero value. This gives us a duty cycle of 50% on zero to non-zero values. `LedOut` works by turning the light on for any non-zero value and off for any zero value. This blinks the light equal on/off times.
+As you can probably guess with a delta of 0.01 and a length of 6, we're going to get a lot of values between 0 and 1. So with keys at positions 0 and 3 of zero (and the rest of the length up to 6 having zero value) we end up with nearly every position from 0 to 3 having a non-zero value and every position from 3 to 6 having a zero value. This gives us a duty cycle of 50% on zero to non-zero values. `LedOut` works by turning the light on for any non-zero value and off for any zero value. This blinks the light equal on/off times.
+
+Keep in mind that the key tuples can be literals as above or they can be nodes. This means you can change the "shape" of the animation as well as control the speed. 
