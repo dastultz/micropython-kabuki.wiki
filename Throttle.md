@@ -8,7 +8,7 @@ This caching can be extended beyond a single frame with the `throttle` operation
 
 Here is an enhanced example from the README page that adds throttling both to inputs and nodes:
 
-```
+```python
 acc_in = AccelIn()
 kabuki.poll_input(ThrottledIn(acc_in, 10))
 acc_y = acc_in.y()
