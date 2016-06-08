@@ -13,6 +13,8 @@ Kabuki is a framework for coordinating inputs and outputs on a microcontroller r
  * [[Throttle|throttle]]
  * [[Animation with the Cycler|the-cycler]]
  * [[Miscellaneous|miscellaneous]]
+* [[A Sophisticated Example|simple-walker]]
+
 
 
 
