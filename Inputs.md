@@ -6,7 +6,7 @@ This input wraps the `pyb.Switch` class. The state of the switch is polled when 
 
 `kabuki.wire_output(UserSwitchIn(), LedOut(1))`
 
-Here we wire the switch directly to an LED. We don't register the switch to be polled. Here we are registering the output (`LedOut`) and specifying the node the LED is to get it's state from. In each loop, Kabuki iterates over the outputs registered and copies the value of the node to the output.
+Here we wire the switch directly to an LED. We don't register the switch to be polled. Here we are registering the output (`LedOut`) and specifying the node the LED is to get its state from. In each loop, Kabuki iterates over the outputs registered and copies the value of the node to the output.
 
 ###`AccelIn`
 
@@ -24,7 +24,7 @@ acc_y = acc_in.y()
 
 ###`PpmIn`
 
-The "robots" I'm working on are not purely autonomous, I like to do the driving, so a Radio Control system is usually at hand. Kabuki uses a PPM frame decoder which I wrote but apparently haven't gotten around to uploading to GitHub. Here's a simple example:
+The "robots" I'm working on are not purely autonomous, I like to do the driving, so a Radio Control system is usually at hand. Kabuki uses a PPM frame decoder available [here](https://github.com/dastultz/micropython-ppm-decoder). Here's a simple example:
 
 ```
 ppm = PpmIn("X1")
@@ -49,4 +49,4 @@ acc_y = acc_in.y()
 
 This results in the accelerometer being read 100 times a second. The most recent value of the accelerometer is cached by `ThrottledIn` when reads are under the specified time period.
 
-That's all I've needed so far. Certainly I need a digital pin input (with a debounce operator to go with it) and an analog input.
+That's all I've needed so far. Certainly we'll need a digital pin input (with a debounce operator to go with it) and an analog input.

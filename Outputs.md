@@ -1,4 +1,4 @@
-Kabuki runs on any platform that runs Python, of course. There may eventually be optimizations that bind it to Micropython. At the present it is intended for the Pyboard and thus has support for Pyboard specific hardware.
+Kabuki runs on any platform that runs Python, of course. There may eventually be optimizations that bind it to Micropython. At the present it is intended for the Pyboard and thus has support for Pyboard-specific hardware.
 
 ###`LedOut`
 

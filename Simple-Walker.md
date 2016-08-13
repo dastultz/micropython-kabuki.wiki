@@ -109,7 +109,7 @@ turn = (ppm
 
 We create a new input off the PPM for channel 0. This is just like forward/backward, just with different numbers.
 
-The end point of the clockwise swing of the front leg will vary from 30 for straight to 0 for a left turn. This same end point will be at 30 for a right turn as well so we're not going to map the full input range of (-0.5 to 0.5) to (0, 30). We want to map (-0.5 to 0) to (0, 30). Again, `map()` will constrain the output to the given range, therefore all values from 0 to 0.5 will map to 30.
+The end point of the clockwise swing of the front leg will vary from 30 for straight to 0 for a left turn. This same end point will be at 30 for a right turn as well so we're not going to map the full input range of (-0.5 to 0.5) to (0 to 30). We want to map (-0.5 to 0) to (0 to 30). Again, `map()` will constrain the output to the given range, therefore all values from 0 to 0.5 will map to 30.
 
 ```python
 swing_right = turn.map(-0.5, 0.0, 0, 30)
